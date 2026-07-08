@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Support Desk — Analytics</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <div class="nav-links">
+    <a href="/chat">← Back to Chat</a>
+  </div>
+
+  <div class="stub-header">
+    <p class="eyebrow">Insights</p>
+    <h1>Analytics Dashboard</h1>
+    <span class="ticket-no">LIVE</span>
+  </div>
+
+  <div class="panel">
+    <div class="stat-grid" id="stat-grid"></div>
+
+    <h3 style="margin-top:26px;">Most Asked Questions</h3>
+    <table>
+      <thead><tr><th>Query starts with</th><th>Count</th></tr></thead>
+      <tbody id="most-asked-body"></tbody>
+    </table>
+
+    <h3 style="margin-top:26px;">Recent Tickets</h3>
+    <table>
+      <thead><tr><th>#</th><th>Issue</th><th>Priority</th><th>Status</th></tr></thead>
+      <tbody id="tickets-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+async function loadDashboard() {
+  const res = await fetch('/api/analytics');
+  const d = await res.json();
+
+  const grid = document.getElementById('stat-grid');
+  grid.innerHTML = `
+    <div class="stat-card"><span class="num">${d.total_chats}</span><span class="label">Total Chats</span></div>
+    <div class="stat-card"><span class="num">${d.total_tickets}</span><span class="label">Total Tickets</span></div>
+    <div class="stat-card"><span class="num">${d.resolved_tickets}</span><span class="label">Resolved</span></div>
+    <div class="stat-card"><span class="num">${d.escalated_chats}</span><span class="label">Escalated Chats</span></div>
+    <div class="stat-card"><span class="num">${d.avg_csat ?? '—'}</span><span class="label">Avg CSAT</span></div>
+    <div class="stat-card"><span class="num">${d.avg_response_time_sec}s</span><span class="label">Avg Response Time</span></div>
+  `;
+
+  const maBody = document.getElementById('most-asked-body');
+  maBody.innerHTML = '';
+  if (d.most_asked.length === 0) {
+    maBody.innerHTML = '<tr><td colspan="2">No chats yet</td></tr>';
+  }
+  d.most_asked.forEach(([q, count]) => {
+    maBody.innerHTML += `<tr><td>${q}</td><td>${count}</td></tr>`;
+  });
+
+  const tRes = await fetch('/api/tickets');
+  const tickets = await tRes.json();
+  const tBody = document.getElementById('tickets-body');
+  tBody.innerHTML = '';
+  if (tickets.length === 0) {
+    tBody.innerHTML = '<tr><td colspan="4">No tickets yet</td></tr>';
+  }
+  tickets.slice(0, 10).forEach(t => {
+    tBody.innerHTML += `<tr><td>#${t.id}</td><td>${t.issue}</td><td>${t.priority}</td><td>${t.status}</td></tr>`;
+  });
+}
+
+loadDashboard();
+</script>
+</body>
+</html>

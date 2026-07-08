@@ -1,0 +1,10 @@
+[
+  {"name": "Wireless Earbuds Pro", "category": "audio", "price": 2499, "tags": ["earbuds", "wireless", "bluetooth", "music", "headphone"]},
+  {"name": "Bass Boost Bluetooth Speaker", "category": "audio", "price": 1799, "tags": ["speaker", "bluetooth", "bass", "music"]},
+  {"name": "Smart Fitness Watch", "category": "wearable", "price": 3499, "tags": ["watch", "fitness", "smart", "health", "tracker"]},
+  {"name": "Gaming Mouse RGB", "category": "accessories", "price": 1299, "tags": ["mouse", "gaming", "rgb", "pc"]},
+  {"name": "Mechanical Keyboard", "category": "accessories", "price": 3999, "tags": ["keyboard", "gaming", "mechanical", "pc"]},
+  {"name": "Laptop Backpack", "category": "bags", "price": 899, "tags": ["bag", "laptop", "backpack", "travel"]},
+  {"name": "4K Webcam", "category": "accessories", "price": 2999, "tags": ["webcam", "camera", "video call", "streaming"]},
+  {"name": "Power Bank 20000mAh", "category": "power", "price": 1599, "tags": ["powerbank", "charging", "battery", "portable"]}
+]

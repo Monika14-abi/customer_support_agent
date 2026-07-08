@@ -1,0 +1,37 @@
+[
+  {
+    "question": "What are your working hours?",
+    "keywords": ["working hours", "timing", "open", "close", "support hours", "available"],
+    "answer": "Our support team is available Monday to Saturday, 9 AM to 9 PM IST. Chat support is available 24/7."
+  },
+  {
+    "question": "What is your return policy?",
+    "keywords": ["return", "refund", "exchange", "money back"],
+    "answer": "You can return any product within 7 days of delivery if it is unused and in original packaging. Refunds are processed within 3-5 business days."
+  },
+  {
+    "question": "How can I track my order?",
+    "keywords": ["track order", "track my order", "where is my order", "order status", "shipment status"],
+    "answer": "You can track your order by giving me your Order ID here in chat, or from the 'My Orders' section of the app."
+  },
+  {
+    "question": "What payment methods do you accept?",
+    "keywords": ["payment", "pay", "upi", "card", "cod", "cash on delivery"],
+    "answer": "We accept UPI, Credit/Debit Cards, Net Banking, and Cash on Delivery (COD) for eligible pin codes."
+  },
+  {
+    "question": "How do I cancel my order?",
+    "keywords": ["cancel order", "cancel my order", "stop order"],
+    "answer": "You can cancel your order before it is shipped from the 'My Orders' page, or tell me the Order ID and I can raise a cancellation ticket for you."
+  },
+  {
+    "question": "Is there a warranty on products?",
+    "keywords": ["warranty", "guarantee"],
+    "answer": "Most electronic products come with 1 year manufacturer warranty. Warranty details are listed on the product page."
+  },
+  {
+    "question": "How do I contact a human agent?",
+    "keywords": ["human agent", "talk to agent", "real person", "customer care number"],
+    "answer": "I can escalate this chat to a human support agent right away. Just say 'talk to agent' anytime."
+  }
+]

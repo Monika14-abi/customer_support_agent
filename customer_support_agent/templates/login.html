@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Support Desk — Sign in</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap" style="max-width:440px; margin-top:60px;">
+  <div class="stub-header">
+    <p class="eyebrow">Customer Support Agent</p>
+    <h1>Sign in</h1>
+    <span class="ticket-no">DEMO</span>
+  </div>
+  <div class="panel">
+    <div id="step-phone">
+      <div class="field">
+        <label for="phone">Mobile number</label>
+        <input type="tel" id="phone" placeholder="9876543210">
+      </div>
+      <button class="btn amber" onclick="sendOtp()">Send OTP</button>
+      <p class="hint">Demo mode: no real SMS is sent. The OTP will be shown on screen so you can test the flow.</p>
+    </div>
+
+    <div id="step-otp" style="display:none;">
+      <div class="field">
+        <label for="otp">Enter OTP</label>
+        <input type="text" id="otp" placeholder="4-digit OTP" maxlength="4">
+      </div>
+      <p class="hint" id="demo-otp-hint"></p>
+      <button class="btn" onclick="verifyOtp()">Verify & Continue</button>
+    </div>
+
+    <p id="error-msg" style="color:#B24A3C; font-size:13px; margin-top:12px;"></p>
+  </div>
+</div>
+
+<script>
+let currentPhone = "";
+
+async function sendOtp() {
+  const phone = document.getElementById('phone').value.trim();
+  if (!phone) { showError("Please enter a mobile number"); return; }
+  currentPhone = phone;
+
+  const res = await fetch('/api/send-otp', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({phone})
+  });
+  const data = await res.json();
+  if (data.error) { showError(data.error); return; }
+
+  document.getElementById('step-phone').style.display = 'none';
+  document.getElementById('step-otp').style.display = 'block';
+  if (data.demo_otp) {
+    document.getElementById('demo-otp-hint').innerText = "Demo OTP (auto-filled since no real SMS gateway connected): " + data.demo_otp;
+    document.getElementById('otp').value = data.demo_otp;
+  }
+}
+
+async function verifyOtp() {
+  const otp = document.getElementById('otp').value.trim();
+  const res = await fetch('/api/verify-otp', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({phone: currentPhone, otp})
+  });
+  const data = await res.json();
+  if (data.status === 'verified') {
+    window.location.href = '/chat';
+  } else {
+    showError(data.error || "Verification failed");
+  }
+}
+
+function showError(msg) {
+  document.getElementById('error-msg').innerText = msg;
+}
+</script>
+</body>
+</html>

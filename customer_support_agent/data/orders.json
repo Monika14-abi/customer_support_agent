@@ -1,0 +1,7 @@
+{
+  "ORD1001": {"item": "Wireless Earbuds", "status": "Shipped", "eta": "2 days", "amount": 1999},
+  "ORD1002": {"item": "Smart Watch", "status": "Out for Delivery", "eta": "Today", "amount": 3499},
+  "ORD1003": {"item": "Bluetooth Speaker", "status": "Delivered", "eta": "Delivered on 01 Jul 2026", "amount": 1499},
+  "ORD1004": {"item": "Laptop Bag", "status": "Processing", "eta": "5 days", "amount": 899},
+  "ORD1005": {"item": "Gaming Mouse", "status": "Cancelled", "eta": "-", "amount": 1299}
+}

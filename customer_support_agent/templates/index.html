@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Support Desk — Chat</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <div class="nav-links">
+    <a href="/dashboard">View Analytics Dashboard →</a>
+  </div>
+
+  <div class="stub-header">
+    <p class="eyebrow">Live Chat</p>
+    <h1>Customer Support Agent</h1>
+    <span class="ticket-no" id="session-tag">Session</span>
+  </div>
+
+  <div class="panel">
+    <div id="chat-log"></div>
+
+    <div class="suggestions" id="suggestions"></div>
+
+    <div class="chat-input-row">
+      <input type="text" id="user-input" placeholder="Type your message... (Order ID, complaint, question)" onkeypress="if(event.key==='Enter') sendMessage()">
+      <button class="btn" onclick="sendMessage()">Send</button>
+    </div>
+
+    <div style="margin-top:18px; border-top:1px solid var(--line); padding-top:14px; display:flex; justify-content:space-between; align-items:center;">
+      <button class="btn-ghost btn" onclick="getSummary()">Summarize conversation</button>
+      <div id="csat-row" style="display:none;">
+        <span class="hint">Rate this chat: </span>
+        <span id="stars"></span>
+      </div>
+    </div>
+    <p id="summary-box" class="hint" style="margin-top:10px;"></p>
+  </div>
+</div>
+
+<script>
+function addMessage(text, cls) {
+  const log = document.getElementById('chat-log');
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls;
+  div.innerText = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+
+function addTags(container, data) {
+  const row = document.createElement('div');
+  row.className = 'tag-row';
+  const sentTag = document.createElement('span');
+  sentTag.className = 'tag ' + data.sentiment;
+  sentTag.innerText = data.sentiment;
+  row.appendChild(sentTag);
+
+  const intentTag = document.createElement('span');
+  intentTag.className = 'tag neutral';
+  intentTag.innerText = data.intent;
+  row.appendChild(intentTag);
+
+  if (data.escalated) {
+    const escTag = document.createElement('span');
+    escTag.className = 'tag escalated';
+    escTag.innerText = 'Escalated';
+    row.appendChild(escTag);
+  }
+  container.appendChild(row);
+}
+
+function renderSuggestions(suggestions) {
+  const box = document.getElementById('suggestions');
+  box.innerHTML = '';
+  (suggestions || []).forEach(s => {
+    const chip = document.createElement('div');
+    chip.className = 'suggestion-chip';
+    chip.innerText = s;
+    chip.onclick = () => { document.getElementById('user-input').value = s; sendMessage(); };
+    box.appendChild(chip);
+  });
+}
+
+async function sendMessage() {
+  const input = document.getElementById('user-input');
+  const message = input.value.trim();
+  if (!message) return;
+  addMessage(message, 'user');
+  input.value = '';
+
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({message})
+  });
+  const data = await res.json();
+
+  const botDiv = addMessage(data.reply, 'bot');
+  addTags(botDiv, data);
+  renderSuggestions(data.suggestions);
+  document.getElementById('csat-row').style.display = 'block';
+}
+
+async function getSummary() {
+  const res = await fetch('/api/summary');
+  const data = await res.json();
+  document.getElementById('summary-box').innerText = "Summary: " + data.summary;
+}
+
+function buildStars() {
+  const starsEl = document.getElementById('stars');
+  for (let i = 1; i <= 5; i++) {
+    const s = document.createElement('span');
+    s.innerText = '★';
+    s.style.cursor = 'pointer';
+    s.style.fontSize = '18px';
+    s.style.color = '#D8D0BE';
+    s.onclick = () => submitCsat(i);
+    starsEl.appendChild(s);
+  }
+}
+
+async function submitCsat(rating) {
+  await fetch('/api/csat', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({rating})
+  });
+  document.getElementById('csat-row').innerHTML = '<span class="hint">Thanks for your feedback!</span>';
+}
+
+buildStars();
+addMessage("Vanakkam! Naa un customer support assistant. Order status, ticket, product recommend - edhaachum kelunga.", "bot");
+document.getElementById('session-tag').innerText = 'Session #' + Math.floor(Math.random()*9000+1000);
+</script>
+</body>
+</html>
